@@ -61,7 +61,7 @@ app.include_router(financial_intelligence.router)
 @app.get("/")
 def root():
     return RedirectResponse(
-        url="https://karamledger.vercel.app/login",
+        url="https://karamledger.vercel.app",
         status_code=302
     )
 
