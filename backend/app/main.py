@@ -1,3 +1,4 @@
+from fastapi.responses import RedirectResponse
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
@@ -59,14 +60,10 @@ app.include_router(financial_intelligence.router)
 
 @app.get("/")
 def root():
-    return {
-        "system": "KaramLedger ERP Backend",
-        "tagline": "Every Gram Accounted. Every Batch Explained.",
-        "institution": "Centre for Digital Infrastructure, NIT Tiruchirappalli",
-        "status": "Operational",
-        "version": "2.0.0",
-        "docs_url": "/docs",
-    }
+    return RedirectResponse(
+        url="https://karamledger.vercel.app/login",
+        status_code=302
+    )
 
 @app.get("/api/health")
 def health_check():
